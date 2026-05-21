@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    name: Lint, Type Check & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          version: "latest"
+
+      - name: Set up Python
+        run: uv python install
+
+      - name: Sync dependencies
+        run: uv sync
+
+      - name: Check Formatting & Linting (Ruff)
+        run: |
+          uv run ruff format --check
+          uv run ruff check
+
+      - name: Type Check (Ty)
+        run: |
+          uv run ty check
+
+      - name: Run Tests (Pytest)
+        run: |
+          uv run pytest

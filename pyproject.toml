@@ -1,0 +1,60 @@
+[project]
+name = "minimal"
+version = "0.1.0"
+description = "A highly-crafted, minimalist Python template project."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    {name = "André Stadelmann"}
+]
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+    "ty>=0.0.1",
+]
+
+[tool.ruff]
+# Target Python version
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+# Selected rule categories:
+# E/W: pycodestyle
+# F: Pyflakes
+# I: isort
+# N: pep8-naming
+# UP: pyupgrade
+# B: flake8-bugbear
+# A: flake8-builtins
+# C4: flake8-comprehensions
+# T20: flake8-print
+# ARG: flake8-unused-arguments
+# RUF: Ruff-specific rules
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "T20", "ARG", "RUF"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"init_template.py" = ["T201"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ty]
+# Configuration for Astral ty type checker
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--import-mode=importlib"
